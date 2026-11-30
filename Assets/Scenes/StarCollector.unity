@@ -869,6 +869,7 @@ GameObject:
   m_Component:
   - component: {fileID: 561462058}
   - component: {fileID: 561462059}
+  - component: {fileID: 561462060}
   m_Layer: 0
   m_Name: CrystalSpawner
   m_TagString: Untagged
@@ -912,6 +913,21 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &561462060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 561462057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f886a7bfadea0e44abeae48cd2497f4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrystalSpawner
+  _crystalPrefab: {fileID: 4113786858726778943, guid: 760c0abe546af6f469c432afab3b15a0, type: 3}
+  _spawnIntervalSeconds: 2
+  _maxCrystalCount: 5
 --- !u!1 &780785743
 GameObject:
   m_ObjectHideFlags: 0
@@ -945,11 +961,6 @@ Transform:
   - {fileID: 131158546}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &888262787 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5329464726643892919, guid: 760c0abe546af6f469c432afab3b15a0, type: 3}
-  m_PrefabInstance: {fileID: 2924380573342934043}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &921318515
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1528,66 +1539,8 @@ Transform:
   - {fileID: 921318516}
   - {fileID: 1044571746}
   - {fileID: 552676363}
-  - {fileID: 888262787}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &2924380573342934043
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1852762538}
-    m_Modifications:
-    - target: {fileID: 2044761829112349305, guid: 760c0abe546af6f469c432afab3b15a0, type: 3}
-      propertyPath: m_Name
-      value: NormalCrystal
-      objectReference: {fileID: 0}
-    - target: {fileID: 5329464726643892919, guid: 760c0abe546af6f469c432afab3b15a0, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.33555
-      objectReference: {fileID: 0}
-    - target: {fileID: 5329464726643892919, guid: 760c0abe546af6f469c432afab3b15a0, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 5329464726643892919, guid: 760c0abe546af6f469c432afab3b15a0, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -5.25203
-      objectReference: {fileID: 0}
-    - target: {fileID: 5329464726643892919, guid: 760c0abe546af6f469c432afab3b15a0, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5329464726643892919, guid: 760c0abe546af6f469c432afab3b15a0, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5329464726643892919, guid: 760c0abe546af6f469c432afab3b15a0, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5329464726643892919, guid: 760c0abe546af6f469c432afab3b15a0, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5329464726643892919, guid: 760c0abe546af6f469c432afab3b15a0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5329464726643892919, guid: 760c0abe546af6f469c432afab3b15a0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5329464726643892919, guid: 760c0abe546af6f469c432afab3b15a0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 760c0abe546af6f469c432afab3b15a0, type: 3}
 --- !u!1001 &9101565706513460196
 PrefabInstance:
   m_ObjectHideFlags: 0
