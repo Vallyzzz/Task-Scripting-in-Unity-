@@ -7,6 +7,8 @@ public class CrystalSpawner : MonoBehaviour
     private const float HalfFactor = 0.5f;
 
     [SerializeField] private Crystal _crystalPrefab;
+    [SerializeField] private Crystal _goldenCrystal;
+    [SerializeField, Range(0f, 1f)] private float _goldenCrystalChance = 0.2f;
     [SerializeField] private float _spawnIntervalSeconds = 2f;
     [SerializeField] private int _maxCrystalCount = 5;
 
@@ -38,7 +40,8 @@ public class CrystalSpawner : MonoBehaviour
 
     private void SpawnCrystal()
     {
-        Crystal crystal = Instantiate(_crystalPrefab, GetRandomPosition(), transform.rotation);
+        Crystal prefab = Random.value < _goldenCrystalChance ? _goldenCrystal : _crystalPrefab;
+        Crystal crystal = Instantiate(prefab, GetRandomPosition(), transform.rotation);
         crystal.Disappeared += DecreaseCrystalCount;
         _crystalCount++;
     }

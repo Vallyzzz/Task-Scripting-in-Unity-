@@ -4,12 +4,14 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody))]
 public class Mover : MonoBehaviour
 {
+    private const float DefaultSpeedMultiplier = 1f;
     [SerializeField] private InputActionReference _moveAction;
     [SerializeField] private float _moveSpeed = 6f;
     [SerializeField] private float _acceleration = 30f;
     [SerializeField] private float _rotationSpeed = 720f;
 
     private Rigidbody _rigidbody;
+    private float _speedMultiplier = DefaultSpeedMultiplier;
 
     private void Awake()
     {
@@ -32,13 +34,23 @@ public class Mover : MonoBehaviour
         Vector3 direction = new Vector3(input.x, 0f, input.y);
         Vector3 velocity = _rigidbody.linearVelocity;
         Vector3 horizontalVelocity = new Vector3(velocity.x, 0f, velocity.z);
-        Vector3 targetVelocity = direction * _moveSpeed;
+        Vector3 targetVelocity = direction * (_moveSpeed * _speedMultiplier);
 
         Vector3 velocityChange = Vector3.ClampMagnitude(
             targetVelocity - horizontalVelocity, _acceleration * Time.fixedDeltaTime);
         _rigidbody.AddForce(velocityChange, ForceMode.VelocityChange);
 
         RotateTowards(direction);
+    }
+
+    public void SetSpeedMultiplier(float speedMultiplier)
+    {
+        _speedMultiplier = speedMultiplier;
+    }
+
+    public void ResetSpeedMultiplier()
+    {
+        _speedMultiplier = DefaultSpeedMultiplier;
     }
 
     private void RotateTowards(Vector3 direction)

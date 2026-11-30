@@ -941,6 +941,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrystalSpawner
   _crystalPrefab: {fileID: 4113786858726778943, guid: 760c0abe546af6f469c432afab3b15a0, type: 3}
+  _goldenCrystal: {fileID: 6218346937191499837, guid: a5785ed4dc562634a938972690e96571, type: 3}
+  _goldenCrystalChance: 0.2
   _spawnIntervalSeconds: 2
   _maxCrystalCount: 5
 --- !u!1 &780785743
@@ -1243,6 +1245,7 @@ GameObject:
   - component: {fileID: 1627367226}
   - component: {fileID: 1627367227}
   - component: {fileID: 1627367228}
+  - component: {fileID: 1627367229}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1415,6 +1418,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d9d7d19b5b7251409aebb4b1e67c5bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Collector
+--- !u!114 &1627367229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1627367220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95a155f823c08d4498d298a41a913b32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpeedBooster
+  _collector: {fileID: 1627367228}
+  _mover: {fileID: 1627367226}
+  _speedMultiplier: 1.5
+  _boostDurationSeconds: 5
 --- !u!1 &1847451610
 GameObject:
   m_ObjectHideFlags: 0
