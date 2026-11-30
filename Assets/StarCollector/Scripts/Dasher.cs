@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class Dasher : MonoBehaviour
 {
     [SerializeField] private InputActionReference _dashAction;
+    [SerializeField] private Round _round;
     [SerializeField] private float _dashVelocityChange = 18f;
     [SerializeField] private float _cooldownSeconds = 2f;
 
@@ -20,12 +21,14 @@ public class Dasher : MonoBehaviour
     {
         _dashAction.action.performed += PerformDash;
         _dashAction.action.Enable();
+        _round.TimeExpired += DisableDash;
     }
 
     private void OnDisable()
     {
         _dashAction.action.performed -= PerformDash;
         _dashAction.action.Disable();
+        _round.TimeExpired += DisableDash;
     }
 
     private void PerformDash(InputAction.CallbackContext context)
@@ -37,5 +40,10 @@ public class Dasher : MonoBehaviour
 
         _nextDashTime = Time.time + _cooldownSeconds;
         _rigidbody.AddForce(transform.forward * _dashVelocityChange, ForceMode.VelocityChange);
+    }
+
+    private void DisableDash()
+    {
+        enabled = false;
     }
 }

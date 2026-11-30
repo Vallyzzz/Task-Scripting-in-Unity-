@@ -940,6 +940,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f886a7bfadea0e44abeae48cd2497f4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CrystalSpawner
+  _round: {fileID: 131158547}
   _crystalPrefab: {fileID: 4113786858726778943, guid: 760c0abe546af6f469c432afab3b15a0, type: 3}
   _goldenCrystal: {fileID: 6218346937191499837, guid: a5785ed4dc562634a938972690e96571, type: 3}
   _goldenCrystalChance: 0.2
@@ -1388,6 +1389,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Mover
   _moveAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _round: {fileID: 131158547}
   _moveSpeed: 6
   _acceleration: 30
   _rotationSpeed: 720
@@ -1404,6 +1406,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dasher
   _dashAction: {fileID: 7569098140849392065, guid: e47f520ff7997e7458a9a16c16383dd6, type: 3}
+  _round: {fileID: 131158547}
   _dashVelocityChange: 18
   _cooldownSeconds: 2
 --- !u!114 &1627367228
@@ -1418,6 +1421,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d9d7d19b5b7251409aebb4b1e67c5bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Collector
+  _round: {fileID: 131158547}
 --- !u!114 &1627367229
 MonoBehaviour:
   m_ObjectHideFlags: 0

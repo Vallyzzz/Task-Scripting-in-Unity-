@@ -6,6 +6,7 @@ public class CrystalSpawner : MonoBehaviour
 {
     private const float HalfFactor = 0.5f;
 
+    [SerializeField] Round _round;
     [SerializeField] private Crystal _crystalPrefab;
     [SerializeField] private Crystal _goldenCrystal;
     [SerializeField, Range(0f, 1f)] private float _goldenCrystalChance = 0.2f;
@@ -13,6 +14,7 @@ public class CrystalSpawner : MonoBehaviour
     [SerializeField] private int _maxCrystalCount = 5;
 
     private BoxCollider _spawnArea;
+    private Coroutine _spawnCoroutine;
     private int _crystalCount;
 
     private void Awake()
@@ -20,9 +22,19 @@ public class CrystalSpawner : MonoBehaviour
         _spawnArea = GetComponent<BoxCollider>();
     }
 
+    private void OnEnable()
+    {
+        _round.TimeExpired += StopSpawning;
+    }
+
+    private void OnDisable()
+    {
+        _round.TimeExpired += StopSpawning;
+    }
+
     private void Start()
     {
-        StartCoroutine(SpawnRoutine());
+        _spawnCoroutine = StartCoroutine(SpawnRoutine());
     }
 
     private IEnumerator SpawnRoutine()
@@ -60,5 +72,14 @@ public class CrystalSpawner : MonoBehaviour
     {
         crystal.Disappeared -= DecreaseCrystalCount;
         _crystalCount--;
+    }
+
+    private void StopSpawning()
+    {
+        if (_spawnCoroutine != null)
+        {
+            StopCoroutine(_spawnCoroutine);
+            _spawnCoroutine = null;
+        }
     }
 }

@@ -6,6 +6,7 @@ public class Mover : MonoBehaviour
 {
     private const float DefaultSpeedMultiplier = 1f;
     [SerializeField] private InputActionReference _moveAction;
+    [SerializeField] private Round _round;
     [SerializeField] private float _moveSpeed = 6f;
     [SerializeField] private float _acceleration = 30f;
     [SerializeField] private float _rotationSpeed = 720f;
@@ -21,11 +22,13 @@ public class Mover : MonoBehaviour
     private void OnEnable()
     {
         _moveAction.action.Enable();
+        _round.TimeExpired += StopMoving;
     }
 
     private void OnDisable()
     {
         _moveAction.action.Disable();
+        _round.TimeExpired += StopMoving;
     }
 
     private void FixedUpdate()
@@ -64,5 +67,11 @@ public class Mover : MonoBehaviour
         Quaternion newRotation = Quaternion.RotateTowards(
             _rigidbody.rotation, targetRotation, _rotationSpeed * Time.fixedDeltaTime);
         _rigidbody.MoveRotation(newRotation);
+    }
+
+    private void StopMoving()
+    {
+        _rigidbody.linearVelocity = Vector3.zero;
+        enabled = false;
     }
 }
