@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Crystal : MonoBehaviour
 {
+    [SerializeField] private int _points = 1;
     [SerializeField] private float _growDuration = 0.5f;
     [SerializeField] private float _stableLifetime = 8f;
     [SerializeField] private float _blinkDuration = 2f;
@@ -16,6 +17,8 @@ public class Crystal : MonoBehaviour
     private bool _isDisappeared;
 
     public event Action<Crystal> Disappeared;
+
+    public int Points => _points;
 
     private void Awake()
     {

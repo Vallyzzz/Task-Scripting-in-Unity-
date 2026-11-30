@@ -1227,6 +1227,7 @@ GameObject:
   - component: {fileID: 1627367222}
   - component: {fileID: 1627367226}
   - component: {fileID: 1627367227}
+  - component: {fileID: 1627367228}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1387,6 +1388,18 @@ MonoBehaviour:
   _dashAction: {fileID: 7569098140849392065, guid: e47f520ff7997e7458a9a16c16383dd6, type: 3}
   _dashVelocityChange: 18
   _cooldownSeconds: 2
+--- !u!114 &1627367228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1627367220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d9d7d19b5b7251409aebb4b1e67c5bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Collector
 --- !u!1 &1847451610
 GameObject:
   m_ObjectHideFlags: 0
